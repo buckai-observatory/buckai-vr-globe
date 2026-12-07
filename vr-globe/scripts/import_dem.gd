@@ -2,17 +2,23 @@
 extends EditorScript
 
 var file_folder: String = "res://DEM/"
-var file_name: String = "beaver_creek_dem"
+var input_file_name: String = "beaver_creek_dem"
+var output_file_name: String = "beaver_creek_dem_height_corrected"
 
 var created_mesh_multiplier: float = 0.1
+
+# TODO: import these 
+var min_elevation_meters_irl: float = 2167
+var max_elevation_meters_irl: float = 3705
+var image_dimension_miles: float = 10
 
 func _run() :
 	create_mesh()
 
 func create_mesh():
-	print("creating mesh")
 	
-	var file_path: String = file_folder + file_name + ".png"
+	var file_path: String = file_folder + input_file_name + ".png"
+	print("creating mesh from: " + file_path)
 	var image: Image = load(file_path)
 	
 	# NOTE: The maximum image size is 16384×16384 pixels
@@ -63,10 +69,9 @@ func create_mesh():
 		var z_pos: float = row * created_mesh_multiplier
 		
 		# image color -> Mesh y
-		var elevation = color_data[i]
+		var elevation = vertical_correction(color_data[i], min_elevation_meters_irl, max_elevation_meters_irl, image_width)
 		elevations.append(elevation)
 		
-		# TODO: height scale is incorrect
 		var y_pos: float = elevation * created_mesh_multiplier
 		
 		var vert: Vector3 = Vector3(x_pos, y_pos, z_pos)
@@ -114,9 +119,22 @@ func create_mesh():
 	var mesh: Mesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface_array)
 	
-	var saved_file: String = file_folder + file_name + ".tres"
+	var saved_file: String = file_folder + output_file_name + ".tres"
 	ResourceSaver.save(mesh, saved_file, ResourceSaver.FLAG_COMPRESS)
 
+	print("created mesh: " + saved_file)
+
+# returns the elevation in pixels
+func vertical_correction(gray_val: int, min_elevation_m_irl: float, max_elevation_m_irl: float, 
+	image_width_pixels: int) -> float:
+		
+	var elevation_m_irl: float = min_elevation_m_irl + gray_val * (max_elevation_m_irl - min_elevation_m_irl) / 255.0
+	
+	var meters_per_mile: float = 1609.344
+	
+	var pixels_per_m_irl: float = image_width_pixels / (image_dimension_miles * meters_per_mile)
+	
+	return elevation_m_irl * pixels_per_m_irl
 
 func compute_normal(i: int, elevation_data: PackedByteArray, width: int, height: int) -> Vector3:
 	
