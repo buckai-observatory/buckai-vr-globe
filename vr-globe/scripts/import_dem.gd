@@ -3,7 +3,7 @@ extends EditorScript
 
 var file_folder: String = "res://DEM/"
 var input_file_name: String = "beaver_creek_dem"
-var output_file_name: String = "beaver_creek_dem_height_corrected"
+var output_file_name: String = "beaver_creek_dem"
 
 var created_mesh_multiplier: float = 0.1
 
@@ -12,6 +12,7 @@ var min_elevation_meters_irl: float = 2167
 var max_elevation_meters_irl: float = 3705
 var image_dimension_miles: float = 10
 
+# "ctrl shift x" to run this script in editor
 func _run() :
 	create_mesh()
 
@@ -123,6 +124,8 @@ func create_mesh():
 	ResourceSaver.save(mesh, saved_file, ResourceSaver.FLAG_COMPRESS)
 
 	print("created mesh: " + saved_file)
+	print("aabb: ")
+	print(mesh.get_aabb())
 
 # returns the elevation in pixels
 func vertical_correction(gray_val: int, min_elevation_m_irl: float, max_elevation_m_irl: float, 

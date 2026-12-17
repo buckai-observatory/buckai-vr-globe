@@ -9,13 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="6_h7ebp"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="7_yl1iv"]
 [ext_resource type="Texture2D" uid="uid://whl7ykd36kkj" path="res://assets/earthRGB.jpg" id="9_eksym"]
-[ext_resource type="Script" uid="uid://dwret5pumc0be" path="res://scenes/earth_rotation_control.gd" id="10_gtyur"]
+[ext_resource type="Script" uid="uid://dwret5pumc0be" path="res://scripts/earth_rotation_control.gd" id="10_gtyur"]
 [ext_resource type="Script" uid="uid://dpypy5ja75eke" path="res://scripts/passthrough.gd" id="10_h7ebp"]
 [ext_resource type="Script" uid="uid://duu5rnahfrau8" path="res://scripts/earth_scale_control.gd" id="10_oyayv"]
 [ext_resource type="Script" uid="uid://6fcxlul76vmg" path="res://scripts/position_AOI.gd" id="12_ttxvs"]
-[ext_resource type="PackedScene" uid="uid://c0830swi6qn0x" path="res://DEM/BeaverCreek.glb" id="13_l8dun"]
 [ext_resource type="Script" uid="uid://eybrh6xxmhdp" path="res://scripts/resize_AOI.gd" id="13_ppdel"]
-[ext_resource type="PackedScene" uid="uid://c6dnkns5rfkye" path="res://DEM/Yosemite.glb" id="15_gyfa7"]
+[ext_resource type="Texture2D" uid="uid://mjx251mv23vb" path="res://DEM/beaver_creek_true_color.png" id="15_gtyur"]
+[ext_resource type="ArrayMesh" uid="uid://h8fahc4bhom3" path="res://DEM/beaver_creek_dem.tres" id="16_gtyur"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0riqv"]
 
@@ -37,6 +37,9 @@ height = 100.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_8khxl"]
 size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npmcm"]
+albedo_texture = ExtResource("15_gtyur")
 
 [sub_resource type="BoxMesh" id="BoxMesh_j33lp"]
 size = Vector3(3, 3, 3)
@@ -142,29 +145,14 @@ longitude = -106.533
 transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 
 [node name="BeaverCreekCenter" type="Node3D" parent="GlobeScaleControl/GlobeInFront/BeaverCreekPivot/ScaleDown1000" unique_id=2044003495]
-transform = Transform3D(0.63083524, -1.8800355e-08, -9.400182e-09, 1.8800357e-08, 0.63083524, 9.6351826e-08, 9.400178e-09, -9.6351826e-08, 0.63083524, -2.861023e-06, 8.106232e-06, -7.6293945e-06)
+transform = Transform3D(2.3149917, -6.899213e-08, -3.4496075e-08, 6.899214e-08, 2.3149917, 3.535847e-07, 3.4496065e-08, -3.535847e-07, 2.3149917, -2.861023e-06, 8.106232e-06, -7.6293945e-06)
 script = ExtResource("13_ppdel")
+aoi_width_in_m_godot = 54.5
 
-[node name="BeaverCreek" parent="GlobeScaleControl/GlobeInFront/BeaverCreekPivot/ScaleDown1000/BeaverCreekCenter" unique_id=1873171729 instance=ExtResource("13_l8dun")]
-transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 100, -100, 0)
-
-[node name="YosemitePivot" type="Node3D" parent="GlobeScaleControl/GlobeInFront" unique_id=256543128]
-transform = Transform3D(-0.49300063, -0.5340264, -0.6868522, 0, 0.78945905, -0.61380297, 0.870029, -0.30260524, -0.3892038, 0, 0, 0)
-script = ExtResource("12_ttxvs")
-latitude = 37.865
-longitude = -119.538
-
-[node name="ScaleDown1000" type="Node3D" parent="GlobeScaleControl/GlobeInFront/YosemitePivot" unique_id=1530446482]
-transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
-
-[node name="YosemiteCenter" type="Node3D" parent="GlobeScaleControl/GlobeInFront/YosemitePivot/ScaleDown1000" unique_id=1401935503]
-transform = Transform3D(1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0)
-script = ExtResource("13_ppdel")
-aoi_width_in_mi_irl = 40.0
-aoi_width_in_m_godot = 265.0
-
-[node name="Yosemite" parent="GlobeScaleControl/GlobeInFront/YosemitePivot/ScaleDown1000/YosemiteCenter" unique_id=1478261990 instance=ExtResource("15_gyfa7")]
-transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 132.5, -132.5, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GlobeScaleControl/GlobeInFront/BeaverCreekPivot/ScaleDown1000/BeaverCreekCenter" unique_id=1180241150]
+transform = Transform3D(-0.99999994, -8.742276e-08, 3.8213705e-15, 0, -4.371138e-08, -0.99999994, 8.742277e-08, -0.9999998, 4.3711385e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_npmcm")
+mesh = ExtResource("16_gtyur")
 
 [node name="Marker" type="MeshInstance3D" parent="GlobeScaleControl" unique_id=492194700]
 mesh = SubResource("BoxMesh_j33lp")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gkpxf2xkgl16"]
 
 [ext_resource type="Texture2D" uid="uid://mjx251mv23vb" path="res://DEM/beaver_creek_true_color.png" id="1_1c0w2"]
-[ext_resource type="ArrayMesh" uid="uid://bubv55ua8flkg" path="res://DEM/beaver_creek_dem_height_corrected.tres" id="2_1c0w2"]
+[ext_resource type="ArrayMesh" uid="uid://h8fahc4bhom3" path="res://DEM/beaver_creek_dem.tres" id="2_1c0w2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c0w2"]
 albedo_texture = ExtResource("1_1c0w2")
@@ -9,6 +9,7 @@ albedo_texture = ExtResource("1_1c0w2")
 [node name="TerrainMesh" type="Node3D" unique_id=2069875973]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2024008536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.43718, -18.863972, -23.819637)
 material_override = SubResource("StandardMaterial3D_1c0w2")
 mesh = ExtResource("2_1c0w2")
 

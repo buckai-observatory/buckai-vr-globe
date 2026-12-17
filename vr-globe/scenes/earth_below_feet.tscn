@@ -1,18 +1,17 @@
 [gd_scene format=3 uid="uid://c6bboqjw8unfr"]
 
-[ext_resource type="Script" uid="uid://jw0flpcj2jl7" path="res://scripts/initializeXR.gd" id="1_ppdel"]
-[ext_resource type="PackedScene" uid="uid://btknduttnmoxf" path="res://addons/godot-xr-tools/misc/vr_common_shader_cache.tscn" id="2_aleyb"]
-[ext_resource type="PackedScene" uid="uid://bx1xdisoqo1f6" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_tac_glove_low.tscn" id="3_cwvs2"]
-[ext_resource type="PackedScene" uid="uid://chumpejwiub7f" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_tac_glove_low.tscn" id="4_0k2is"]
-[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_0riqv"]
-[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="5_k2bj1"]
-[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="6_h7ebp"]
-[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="7_yl1iv"]
-[ext_resource type="Script" uid="uid://bgarl1s3x180o" path="res://scripts/player_scale_control.gd" id="9_1gifk"]
-[ext_resource type="Texture2D" uid="uid://whl7ykd36kkj" path="res://assets/earthRGB.jpg" id="10_vift8"]
-[ext_resource type="Script" uid="uid://6fcxlul76vmg" path="res://scripts/position_AOI.gd" id="11_ut0r6"]
-[ext_resource type="PackedScene" uid="uid://c0830swi6qn0x" path="res://DEM/BeaverCreek.glb" id="13_gyfa7"]
-[ext_resource type="PackedScene" uid="uid://c6dnkns5rfkye" path="res://DEM/Yosemite.glb" id="14_31kqv"]
+[ext_resource type="Script" uid="uid://jw0flpcj2jl7" path="res://scripts/initializeXR.gd" id="1_38m1j"]
+[ext_resource type="PackedScene" uid="uid://btknduttnmoxf" path="res://addons/godot-xr-tools/misc/vr_common_shader_cache.tscn" id="2_ywfe1"]
+[ext_resource type="PackedScene" uid="uid://bx1xdisoqo1f6" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_tac_glove_low.tscn" id="3_trs04"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_11u8q"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="5_rkp67"]
+[ext_resource type="PackedScene" uid="uid://chumpejwiub7f" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_tac_glove_low.tscn" id="6_nht7s"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="7_6pl1l"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="8_rvfrc"]
+[ext_resource type="Script" uid="uid://bgarl1s3x180o" path="res://scripts/player_scale_control.gd" id="9_h3u48"]
+[ext_resource type="Texture2D" uid="uid://whl7ykd36kkj" path="res://assets/earthRGB.jpg" id="10_4t0tr"]
+[ext_resource type="Script" uid="uid://6fcxlul76vmg" path="res://scripts/position_AOI.gd" id="11_bvtui"]
+[ext_resource type="ArrayMesh" uid="uid://h8fahc4bhom3" path="res://DEM/beaver_creek_dem.tres" id="12_enjbj"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0riqv"]
 
@@ -28,7 +27,7 @@ radius = 200.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yjuf"]
 shading_mode = 0
-albedo_texture = ExtResource("10_vift8")
+albedo_texture = ExtResource("10_4t0tr")
 
 [sub_resource type="SphereMesh" id="SphereMesh_xmuux"]
 material = SubResource("StandardMaterial3D_0yjuf")
@@ -41,8 +40,8 @@ radius = 50.0
 [sub_resource type="BoxMesh" id="BoxMesh_8khxl"]
 size = Vector3(20, 1, 20)
 
-[node name="ResizableEarth" type="Node3D" unique_id=1305850180]
-script = ExtResource("1_ppdel")
+[node name="EarthBelowFeet" type="Node3D" unique_id=1305850180]
+script = ExtResource("1_38m1j")
 
 [node name="Passthrough" type="Node3D" parent="." unique_id=792749812]
 
@@ -61,7 +60,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 far = 300.0
 
-[node name="VRCommonShaderCache" parent="EarthRotationControl/XROrigin3D/XRCamera3D" unique_id=655135794 instance=ExtResource("2_aleyb")]
+[node name="VRCommonShaderCache" parent="EarthRotationControl/XROrigin3D/XRCamera3D" unique_id=655135794 instance=ExtResource("2_ywfe1")]
 
 [node name="LeftController" type="XRController3D" parent="EarthRotationControl/XROrigin3D" unique_id=1000714415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
@@ -69,12 +68,12 @@ tracker = &"left_hand"
 pose = &"grip"
 show_when_tracked = true
 
-[node name="LeftHand" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=345067242 instance=ExtResource("3_cwvs2")]
+[node name="LeftHand" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=345067242 instance=ExtResource("3_trs04")]
 
-[node name="MovementDirect" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=1461043164 instance=ExtResource("4_0riqv")]
+[node name="MovementDirect" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=1461043164 instance=ExtResource("4_11u8q")]
 strafe = true
 
-[node name="FunctionPickup" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=574259026 instance=ExtResource("5_k2bj1")]
+[node name="FunctionPickup" parent="EarthRotationControl/XROrigin3D/LeftController" unique_id=574259026 instance=ExtResource("5_rkp67")]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 grab_distance = 10.0
 
@@ -84,19 +83,19 @@ tracker = &"right_hand"
 pose = &"grip"
 show_when_tracked = true
 
-[node name="RightHand" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=1258304275 instance=ExtResource("4_0k2is")]
+[node name="RightHand" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=1258304275 instance=ExtResource("6_nht7s")]
 
-[node name="MovementTurn" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=774688634 instance=ExtResource("6_h7ebp")]
+[node name="MovementTurn" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=774688634 instance=ExtResource("7_6pl1l")]
 
-[node name="FunctionPickup" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=869470183 instance=ExtResource("5_k2bj1")]
+[node name="FunctionPickup" parent="EarthRotationControl/XROrigin3D/RightController" unique_id=869470183 instance=ExtResource("5_rkp67")]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 grab_distance = 10.0
 
-[node name="PlayerBody" parent="EarthRotationControl/XROrigin3D" unique_id=586106871 instance=ExtResource("7_yl1iv")]
+[node name="PlayerBody" parent="EarthRotationControl/XROrigin3D" unique_id=586106871 instance=ExtResource("8_rvfrc")]
 
 [node name="PlayerScaleControl" type="Node3D" parent="EarthRotationControl" unique_id=1333941683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
-script = ExtResource("9_1gifk")
+script = ExtResource("9_h3u48")
 scale_factor = 1.05
 max_size = 10.0
 min_size = 0.1
@@ -124,8 +123,8 @@ mesh = SubResource("SphereMesh_xmuux")
 shape = SubResource("SphereShape3D_vh1bg")
 
 [node name="OhioPivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=107408566]
-transform = Transform3D(0.121869326, -0.6379963, -0.76033443, 0, 0.7660444, -0.6427875, 0.99254614, 0.07833608, 0.09335731, 0, 0, 0)
-script = ExtResource("11_ut0r6")
+transform = Transform3D(0.12186931, -0.63799614, -0.7603342, 0, 0.7660442, -0.6427874, 0.992546, 0.07833607, 0.09335729, 0, 0, 0)
+script = ExtResource("11_bvtui")
 latitude = 40.0
 longitude = -83.0
 
@@ -141,7 +140,7 @@ mesh = SubResource("BoxMesh_8khxl")
 
 [node name="BeaverCreekPivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=1809254324]
 transform = Transform3D(-0.28456753, -0.6112378, -0.73851836, 0, 0.77036846, -0.6375987, 0.95865595, -0.1814399, -0.21922186, 0, 0, 0)
-script = ExtResource("11_ut0r6")
+script = ExtResource("11_bvtui")
 latitude = 39.613
 longitude = -106.533
 
@@ -151,12 +150,12 @@ transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 [node name="BeaverCreekCenter" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/BeaverCreekPivot/ScaleDown1000" unique_id=2044003495]
 transform = Transform3D(0.63083524, -1.8800355e-08, -9.400182e-09, 1.8800357e-08, 0.63083524, 9.6351826e-08, 9.400178e-09, -9.6351826e-08, 0.63083524, -2.861023e-06, 8.106232e-06, -7.6293945e-06)
 
-[node name="BeaverCreek" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/BeaverCreekPivot/ScaleDown1000/BeaverCreekCenter" unique_id=802582120 instance=ExtResource("13_gyfa7")]
-transform = Transform3D(-1, 1.509958e-07, -6.600236e-15, 0, -4.371139e-08, -1, -1.509958e-07, -1, 4.371139e-08, 100, -100, 0)
+[node name="BeaverCreekMesh" type="MeshInstance3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/BeaverCreekPivot/ScaleDown1000/BeaverCreekCenter" unique_id=364671303]
+mesh = ExtResource("12_enjbj")
 
 [node name="YosemitePivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=256543128]
 transform = Transform3D(-0.49300063, -0.5340264, -0.6868522, 0, 0.78945905, -0.61380297, 0.870029, -0.30260524, -0.3892038, 0, 0, 0)
-script = ExtResource("11_ut0r6")
+script = ExtResource("11_bvtui")
 latitude = 37.865
 longitude = -119.538
 
@@ -165,9 +164,6 @@ transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 
 [node name="YosemiteCenter" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/YosemitePivot/ScaleDown1000" unique_id=1401935503]
 transform = Transform3D(1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0)
-
-[node name="Yosemite" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/YosemitePivot/ScaleDown1000/YosemiteCenter" unique_id=904374041 instance=ExtResource("14_31kqv")]
-transform = Transform3D(-1, -1.509958e-07, 6.600236e-15, 0, -4.371139e-08, -1, 1.509958e-07, -1, 4.371139e-08, 132.5, -132.5, 0)
 
 [connection signal="button_pressed" from="EarthRotationControl/XROrigin3D/LeftController" to="EarthRotationControl" method="_on_left_controller_button_pressed"]
 [connection signal="button_pressed" from="EarthRotationControl/XROrigin3D/LeftController" to="EarthRotationControl/PlayerScaleControl" method="_on_left_controller_button_pressed"]
