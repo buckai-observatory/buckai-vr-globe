@@ -10,9 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="7_yl1iv"]
 [ext_resource type="Script" uid="uid://bgarl1s3x180o" path="res://scripts/player_scale_control.gd" id="9_1gifk"]
 [ext_resource type="Texture2D" uid="uid://whl7ykd36kkj" path="res://assets/earthRGB.jpg" id="10_vift8"]
-[ext_resource type="Script" path="res://position_AOI.gd" id="12_ttxvs"]
+[ext_resource type="Script" uid="uid://6fcxlul76vmg" path="res://scripts/position_AOI.gd" id="11_ut0r6"]
 [ext_resource type="PackedScene" uid="uid://c0830swi6qn0x" path="res://DEM/BeaverCreek.glb" id="13_gyfa7"]
-[ext_resource type="Script" path="res://resize_AOI.gd" id="13_ppdel"]
 [ext_resource type="PackedScene" uid="uid://c6dnkns5rfkye" path="res://DEM/Yosemite.glb" id="14_31kqv"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0riqv"]
@@ -125,27 +124,24 @@ mesh = SubResource("SphereMesh_xmuux")
 shape = SubResource("SphereShape3D_vh1bg")
 
 [node name="OhioPivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=107408566]
-transform = Transform3D(0.1257661, -0.64263093, -0.7557834, 0, 0.76183236, -0.6477743, 0.99205995, 0.081468046, 0.095812686, 0, 0, 0)
-script = ExtResource("12_ttxvs")
-latitude = 40.374
-longitude = -82.775
+transform = Transform3D(0.121869326, -0.6379963, -0.76033443, 0, 0.7660444, -0.6427875, 0.99254614, 0.07833608, 0.09335731, 0, 0, 0)
+script = ExtResource("11_ut0r6")
+latitude = 40.0
+longitude = -83.0
 
 [node name="ScaleDown1000" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/OhioPivot" unique_id=1801228133]
 transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 
 [node name="OhioCenter" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/OhioPivot/ScaleDown1000" unique_id=1652169341]
 transform = Transform3D(139.41458, 0, 0, 0, 139.41458, 0, 0, 0, 139.41458, 0, 0, 0)
-script = ExtResource("13_ppdel")
-aoi_width_in_mi_irl = 221.0
-aoi_width_in_m_godot = 20.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/OhioPivot/ScaleDown1000/OhioCenter" unique_id=325816779]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("BoxMesh_8khxl")
 
 [node name="BeaverCreekPivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=1809254324]
-transform = Transform3D(-0.28456753, -0.6112379, -0.7385184, 0, 0.7703685, -0.63759875, 0.95865595, -0.18143992, -0.21922189, 0, 0, 0)
-script = ExtResource("12_ttxvs")
+transform = Transform3D(-0.28456753, -0.6112378, -0.73851836, 0, 0.77036846, -0.6375987, 0.95865595, -0.1814399, -0.21922186, 0, 0, 0)
+script = ExtResource("11_ut0r6")
 latitude = 39.613
 longitude = -106.533
 
@@ -154,14 +150,13 @@ transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 
 [node name="BeaverCreekCenter" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/BeaverCreekPivot/ScaleDown1000" unique_id=2044003495]
 transform = Transform3D(0.63083524, -1.8800355e-08, -9.400182e-09, 1.8800357e-08, 0.63083524, 9.6351826e-08, 9.400178e-09, -9.6351826e-08, 0.63083524, -2.861023e-06, 8.106232e-06, -7.6293945e-06)
-script = ExtResource("13_ppdel")
 
 [node name="BeaverCreek" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/BeaverCreekPivot/ScaleDown1000/BeaverCreekCenter" unique_id=802582120 instance=ExtResource("13_gyfa7")]
 transform = Transform3D(-1, 1.509958e-07, -6.600236e-15, 0, -4.371139e-08, -1, -1.509958e-07, -1, 4.371139e-08, 100, -100, 0)
 
 [node name="YosemitePivot" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin" unique_id=256543128]
 transform = Transform3D(-0.49300063, -0.5340264, -0.6868522, 0, 0.78945905, -0.61380297, 0.870029, -0.30260524, -0.3892038, 0, 0, 0)
-script = ExtResource("12_ttxvs")
+script = ExtResource("11_ut0r6")
 latitude = 37.865
 longitude = -119.538
 
@@ -170,9 +165,6 @@ transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0, -50)
 
 [node name="YosemiteCenter" type="Node3D" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/YosemitePivot/ScaleDown1000" unique_id=1401935503]
 transform = Transform3D(1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0, 1.9044082, 0, 0, 0)
-script = ExtResource("13_ppdel")
-aoi_width_in_mi_irl = 40.0
-aoi_width_in_m_godot = 265.0
 
 [node name="Yosemite" parent="EarthRotationControl/PlayerScaleControl/Globe/GlobeUnderfootOrigin/YosemitePivot/ScaleDown1000/YosemiteCenter" unique_id=904374041 instance=ExtResource("14_31kqv")]
 transform = Transform3D(-1, -1.509958e-07, 6.600236e-15, 0, -4.371139e-08, -1, 1.509958e-07, -1, 4.371139e-08, 132.5, -132.5, 0)
